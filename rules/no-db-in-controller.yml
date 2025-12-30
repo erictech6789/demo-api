@@ -1,0 +1,16 @@
+id: no-db-in-controller
+language: TypeScript
+message: >
+  This controller is accessing the database directly.
+  Move this logic into a service layer.
+
+rule:
+  all:
+    # Match a database-style call (prisma.xxx(...))
+    - pattern: prisma.$METHOD($$$)
+
+    # Ensure it happens inside a controller class
+    - inside:
+        kind: class_declaration
+        has:
+          regex: Controller
