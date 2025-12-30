@@ -7,7 +7,9 @@ export async function createUserHandler(req: Request, res: Response) {
   const { email } = req.body;
 
   // ❌ duplicate validation logic
-  if (!email || !isValidEmail(email)) {
+  const normalizedEmail = normalizeEmail(email);
+
+  if (!email || !isValidEmail(normalizedEmail)) {
     return res.status(400).json({ error: "Invalid email" });
   }
 
