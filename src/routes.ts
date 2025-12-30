@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createUserHandler } from "./controllers/userController";
+import { createUserHandler } from "./controllers/userController.ts";
 
 export const router = Router();
 
