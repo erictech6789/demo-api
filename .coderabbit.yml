@@ -1,0 +1,16 @@
+reviews:
+  auto_review:
+    enabled: true
+
+  tools:
+    ast-grep:
+      # Enable CodeRabbit’s built-in essential rules
+      essential_rules: true
+
+      # Custom AST Grep rules we define in this repo
+      rule_dirs:
+        - "rules"
+
+      # (Optional) Utility rules, if you want reusable patterns
+      util_dirs:
+        - "utils"

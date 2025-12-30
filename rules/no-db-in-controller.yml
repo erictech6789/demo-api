@@ -1,0 +1,9 @@
+id: no-db-in-controller
+language: TypeScript
+message: "Controllers must not access the database directly. Move this logic to a service layer."
+
+rule:
+  all:
+    - pattern: insertUser($$$)
+    - inside:
+        matches: is-controller-file
